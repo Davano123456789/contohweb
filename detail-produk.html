@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detail Produk — Arimbi Queen</title>
+    <meta name="description" content="Detail produk premium dari Arimbi Queen." />
+
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts + Font Awesome -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <style>
+        :root {
+            --cream: #F5ECE0;
+            --dark-cream: #E8D9C5;
+            --cream-dark: #B78A58;
+            --accent: #5B3A29;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .bg-cream {
+            background-color: var(--cream);
+        }
+
+        .text-accent {
+            color: var(--accent);
+        }
+
+        .btn-cream-dark {
+            background-color: var(--cream-dark);
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cream-dark:hover {
+            filter: brightness(0.9);
+            transform: translateY(-2px);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Size Button State */
+        .size-btn.active {
+            border-color: var(--accent);
+            background-color: var(--accent);
+            color: white;
+        }
+
+        /* Thumbnail active border */
+        .thumb-active {
+            border: 2px solid var(--accent);
+        }
+
+        /* Product Card Hover Effects */
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .img-container img {
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .img-container img {
+            transform: scale(1.1);
+        }
+
+        /* Smooth Mobile Menu Animation (Matches index.html) */
+        #mobileMenu {
+            transition: visibility 0.4s;
+        }
+
+        #mobileMenu.hidden {
+            visibility: hidden;
+            display: flex !important;
+            pointer-events: none;
+        }
+
+        #mobileMenuBackdrop {
+            transition: opacity 0.4s ease;
+        }
+
+        #mobileMenu.hidden #mobileMenuBackdrop {
+            opacity: 0;
+        }
+
+        #mobileMenuContent {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(0);
+        }
+
+        #mobileMenu.hidden #mobileMenuContent {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+
+<body class="antialiased text-gray-800 bg-white">
+
+    <!-- Header (Synced with index.html) -->
+    <header class="bg-white/60 backdrop-blur-md sticky top-0 z-40 border-b">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="images/logo-arimbi.jpg" alt="Arimbi Queen Logo"
+                    class="w-12 h-12 rounded-full object-cover shadow-sm">
+                <div>
+                    <h1 class="text-lg font-semibold">Arimbi Queen</h1>
+                    <p class="text-sm text-gray-500">Anggun • Sopan • Percaya Diri</p>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-6 text-sm">
+                <a href="index.html" class="hover:text-accent transition">Beranda</a>
+                <a href="produk.html" class="hover:text-accent transition font-medium">Produk</a>
+                <a href="produk-unggulan.html" class="hover:text-accent transition">Unggulan</a>
+                <a href="#" class="group flex items-center gap-1.5 hover:text-accent transition">
+                    Live <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                    </span>
+                </a>
+                <a href="index.html#testimoni" class="hover:text-accent transition font-medium">Testimoni</a>
+                <a href="index.html#tentang" class="hover:text-accent transition">Tentang Kami</a>
+                <a href="index.html#informasi" class="hover:text-accent transition">Informasi</a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-4 flex-1 max-w-[160px] ml-4">
+                <div class="relative w-full">
+                    <input type="text" placeholder="Cari..."
+                        class="w-full bg-gray-100 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-1 focus:ring-accent/30 outline-none transition-all" />
+                    <i
+                        class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                </div>
+            </div>
+
+            <!-- mobile menu button -->
+            <div class="md:hidden">
+                <button id="btn-mobile" class="p-2 rounded border"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay (Synced with index.html) -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 flex hidden items-center justify-center">
+        <div class="absolute inset-0 bg-black/40 opacity-100" id="mobileMenuBackdrop"></div>
+        <div class="absolute right-0 top-0 h-full w-72 bg-white shadow-lg p-6" id="mobileMenuContent">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <img src="images/logo-arimbi.jpg" alt="Arimbi Queen Logo"
+                        class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <h3 class="text-lg font-medium">Arimbi Queen</h3>
+                        <p class="text-xs text-gray-500">Anggun • Sopan</p>
+                    </div>
+                </div>
+                <button id="mobileClose" class="p-2"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="relative mb-6">
+                <input type="text" placeholder="Cari busana..."
+                    class="w-full bg-gray-100 border-none rounded-xl py-3 pl-11 pr-4 text-sm outline-none" />
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            </div>
+
+            <nav class="flex flex-col gap-4">
+                <a href="index.html" class="py-2 border-b mobile-nav-link">Beranda</a>
+                <a href="produk.html" class="py-2 border-b mobile-nav-link font-medium">Produk</a>
+                <a href="produk-unggulan.html" class="py-2 border-b mobile-nav-link">Produk Unggulan</a>
+                <a href="#" class="py-2 border-b mobile-nav-link flex items-center justify-between">
+                    Live
+                    <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                    </span>
+                </a>
+                <a href="index.html#testimoni" class="py-2 border-b mobile-nav-link">Testimoni</a>
+                <a href="index.html#tentang" class="py-2 border-b mobile-nav-link">Tentang Kami</a>
+                <a href="index.html#informasi" class="py-2 border-b mobile-nav-link">Informasi Kami</a>
+            </nav>
+        </div>
+    </div>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        <!-- Breadcrumbs -->
+        <nav class="flex text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li><a href="index.html" class="hover:text-accent">Beranda</a></li>
+                <li><i class="fa-solid fa-chevron-right text-[10px] mx-2"></i></li>
+                <li><a href="produk.html" class="hover:text-accent">Produk</a></li>
+                <li><i class="fa-solid fa-chevron-right text-[10px] mx-2"></i></li>
+                <li class="text-gray-900 font-medium">Koleksi Tunik Premium</li>
+            </ol>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-24">
+            <!-- Left: Image Gallery -->
+            <div class="space-y-4" data-aos="fade-right">
+                <div
+                    class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-gray-100 shadow-sm border border-gray-50">
+                    <img id="mainImage" src="images/produk1.jpg" alt="Product Main"
+                        class="w-full h-full object-cover transition-opacity duration-300" />
+                </div>
+                <div class="flex gap-4 overflow-x-auto no-scrollbar py-2">
+                    <button
+                        class="thumbnail-btn thumb-active relative w-24 h-24 flex-shrink-0 rounded-xl overflow-hidden border-2 border-transparent transition-all"
+                        data-img="images/produk1.jpg">
+                        <img src="images/produk1.jpg" class="w-full h-full object-cover" />
+                    </button>
+                    <button
+                        class="thumbnail-btn relative w-24 h-24 flex-shrink-0 rounded-xl overflow-hidden border-2 border-transparent transition-all"
+                        data-img="images/busana1.jpg">
+                        <img src="images/busana1.jpg" class="w-full h-full object-cover" />
+                    </button>
+                    <button
+                        class="thumbnail-btn relative w-24 h-24 flex-shrink-0 rounded-xl overflow-hidden border-2 border-transparent transition-all"
+                        data-img="images/busana2.jpg">
+                        <img src="images/busana2.jpg" class="w-full h-full object-cover" />
+                    </button>
+                    <button
+                        class="thumbnail-btn relative w-24 h-24 flex-shrink-0 rounded-xl overflow-hidden border-2 border-transparent transition-all"
+                        data-img="images/busana3.jpg">
+                        <img src="images/busana3.jpg" class="w-full h-full object-cover" />
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Product Info -->
+            <div class="flex flex-col" data-aos="fade-left">
+                <div class="mb-2">
+                    <span
+                        class="inline-block px-3 py-1 bg-amber-50 text-accent text-[10px] font-bold uppercase tracking-widest rounded-full">Koleksi
+                        Terlaris</span>
+                </div>
+                <h2 class="text-4xl font-bold text-gray-900 mb-2 font-serif">Koleksi Tunik Premium Signature</h2>
+                <div class="flex items-center gap-4 mb-6 text-gray-400 text-sm">
+                    <div class="flex text-amber-400">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <span>(128 Ulasan)</span>
+                </div>
+
+                <p class="text-3xl font-bold text-accent mb-8 font-inter">Rp 245.000</p>
+
+                <div class="mb-8">
+                    <h4 class="text-sm font-bold text-gray-900 mb-3 uppercase tracking-wider">Deskripsi Produk</h4>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Tunik premium dengan bahan Silk pilihan yang memberikan efek jatuh dan sangat dingin saat
+                        bersentuhan dengan kulit. Desain siluet yang longgar namun tetap memberikan bentuk tubuh yang
+                        anggun, sangat cocok untuk acara semiformal maupun aktivitas sehari-hari yang membutuhkan
+                        kenyamanan ekstra.
+                    </p>
+                </div>
+
+                <!-- Size Selection (Static) -->
+                <div class="mb-8 p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="text-sm font-bold text-gray-900 uppercase tracking-wider">Sedia Ukuran</h4>
+                        <button id="showSizeGuide"
+                            class="text-xs text-accent font-semibold underline decoration-accent/30 underline-offset-4 flex items-center gap-1 hover:text-accent/80 transition-all">
+                            <i class="fa-solid fa-ruler-combined"></i> Lihat Size Guide
+                        </button>
+                    </div>
+                    <div class="flex gap-2">
+                        <span
+                            class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700">S</span>
+                        <span
+                            class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700">M</span>
+                        <span
+                            class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700">L</span>
+                        <span
+                            class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700">XL</span>
+                    </div>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://wa.me/6281234567890?text=Halo%20Arimbi%20Queen,%20saya%20tertarik%20memesan%20Koleksi%20Tunik%20Premium"
+                        class="flex-1 bg-[#25D366] text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-3 shadow-xl shadow-green-500/20 hover:bg-[#128C7E] transition-all active:scale-95">
+                        <i class="fa-brands fa-whatsapp fa-xl"></i> Pesan Sekarang via WA
+                    </a>
+                    <button
+                        class="like-btn px-6 h-16 flex items-center justify-center gap-2 rounded-2xl border-2 border-gray-100 text-red-500 hover:bg-red-50 transition-all">
+                        <i class="fa-regular fa-heart fa-xl"></i>
+                        <span class="font-bold text-lg">145</span>
+                    </button>
+                </div>
+
+                <div class="mt-8 flex items-center gap-6 text-[10px] text-gray-400 uppercase font-bold tracking-widest">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-truck-fast text-accent/50 text-sm"></i>
+                        Pengiriman Cepat</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-shield-check text-accent/50 text-sm"></i>
+                        Kualitas Terjamin</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="mt-20">
+            <div class="flex items-center justify-between mb-8">
+                <h3 class="text-2xl font-bold font-serif">Produk Terkait</h3>
+                <a href="produk.html"
+                    class="text-sm text-accent font-semibold flex items-center gap-1 underline underline-offset-4 decoration-accent/20">Lihat
+                    Semua <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Related Item 1 -->
+                <article class="product-card group">
+                    <div class="img-container relative aspect-[3/4] overflow-hidden rounded-2xl bg-gray-100 mb-4">
+                        <img src="images/busana4.jpg" alt="Abaya Silk Lavender" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-black/5 group-hover:bg-black/20 transition-all duration-500">
+                        </div>
+                        <button
+                            class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-red-500 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all shadow-sm">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                        <div
+                            class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all text-center">
+                            <a href="detail-produk.html"
+                                class="block w-full bg-white text-gray-900 font-semibold py-3 rounded-xl shadow-xl hover:bg-accent hover:text-white transition-colors">
+                                <i class="fa-solid fa-eye"></i> Lihat Detail
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <span
+                            class="text-[10px] text-accent font-bold uppercase tracking-wider mb-1 block">Busana</span>
+                        <h4 class="text-lg font-semibold text-gray-800 mb-1">Abaya Silk Lavender</h4>
+                        <p class="text-accent font-bold font-inter text-sm">Rp 315.000</p>
+                    </div>
+                </article>
+
+                <!-- Related Item 2 -->
+                <article class="product-card group">
+                    <div class="img-container relative aspect-[3/4] overflow-hidden rounded-2xl bg-gray-100 mb-4">
+                        <img src="images/busana5.jpg" alt="Gamis Polos Exclusive" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-black/5 group-hover:bg-black/20 transition-all duration-500">
+                        </div>
+                        <button
+                            class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-red-500 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all shadow-sm">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                        <div
+                            class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all text-center">
+                            <a href="detail-produk.html"
+                                class="block w-full bg-white text-gray-900 font-semibold py-3 rounded-xl shadow-xl hover:bg-accent hover:text-white transition-colors">
+                                <i class="fa-solid fa-eye"></i> Lihat Detail
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <span
+                            class="text-[10px] text-accent font-bold uppercase tracking-wider mb-1 block">Busana</span>
+                        <h4 class="text-lg font-semibold text-gray-800 mb-1">Gamis Polos Exclusive</h4>
+                        <p class="text-accent font-bold font-inter text-sm">Rp 285.000</p>
+                    </div>
+                </article>
+
+                <!-- Related Item 3 -->
+                <article class="product-card group">
+                    <div class="img-container relative aspect-[3/4] overflow-hidden rounded-2xl bg-gray-100 mb-4">
+                        <img src="images/busana6.jpg" alt="Tunik Bordir Mewah" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-black/5 group-hover:bg-black/20 transition-all duration-500">
+                        </div>
+                        <button
+                            class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-red-500 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all shadow-sm">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                        <div
+                            class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all text-center">
+                            <a href="detail-produk.html"
+                                class="block w-full bg-white text-gray-900 font-semibold py-3 rounded-xl shadow-xl hover:bg-accent hover:text-white transition-colors">
+                                <i class="fa-solid fa-eye"></i> Lihat Detail
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <span
+                            class="text-[10px] text-accent font-bold uppercase tracking-wider mb-1 block">Busana</span>
+                        <h4 class="text-lg font-semibold text-gray-800 mb-1">Tunik Bordir Mewah</h4>
+                        <p class="text-accent font-bold font-inter text-sm">Rp 265.000</p>
+                    </div>
+                </article>
+
+                <!-- Related Item 4 -->
+                <article class="product-card group">
+                    <div class="img-container relative aspect-[3/4] overflow-hidden rounded-2xl bg-gray-100 mb-4">
+                        <img src="images/produk3.jpg" alt="Abaya Modern Minimalis" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-black/5 group-hover:bg-black/20 transition-all duration-500">
+                        </div>
+                        <button
+                            class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-red-500 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all shadow-sm">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                        <div
+                            class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all text-center">
+                            <a href="detail-produk.html"
+                                class="block w-full bg-white text-gray-900 font-semibold py-3 rounded-xl shadow-xl hover:bg-accent hover:text-white transition-colors">
+                                <i class="fa-solid fa-eye"></i> Lihat Detail
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <span
+                            class="text-[10px] text-accent font-bold uppercase tracking-wider mb-1 block">Busana</span>
+                        <h4 class="text-lg font-semibold text-gray-800 mb-1">Abaya Modern Minimalis</h4>
+                        <p class="text-accent font-bold font-inter text-sm">Rp 295.000</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Size Guide Modal -->
+    <div id="sizeGuideModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="modalBackdrop"></div>
+        <div class="relative bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden transform transition-all scale-95 opacity-0 duration-500"
+            id="modalContent">
+            <button id="closeSizeGuide"
+                class="absolute right-4 top-4 z-20 bg-white/80 hover:bg-white p-2 rounded-full shadow-md text-gray-800 transition-colors">
+                <i class="fa-solid fa-xmark fa-lg"></i>
+            </button>
+            <div class="p-8 text-center">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Size Guide Arimbi Queen</h3>
+                <div class="rounded-2xl overflow-hidden shadow-inner bg-gray-50 p-2">
+                    <img src="images/sizeguide.jpg" alt="Size Guide" class="w-full h-auto" />
+                </div>
+                <p class="mt-6 text-sm text-gray-500 italic">*) Ukuran dapat berbeda 1-2 cm karena proses produksi
+                    massal.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (Synced with index.html) -->
+    <footer class="bg-[#111] text-white py-10 mt-24">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-6 text-left">
+            <div>
+                <h4 class="font-semibold">Arimbi Queen</h4>
+                <p class="text-sm text-gray-400 mt-2">Scarf premium, mukena, hijab, busana wanita — Anggun. Sopan.
+                    Percaya Diri.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="font-semibold">Lokasi</h4>
+                <p class="text-sm text-gray-400 mt-2">Toko Online - Pengiriman ke seluruh Indonesia</p>
+                <p class="text-sm text-gray-400 mt-1 italic">Jakarta, Indonesia</p>
+            </div>
+
+            <div>
+                <h4 class="font-semibold">Info</h4>
+                <ul class="mt-2 text-sm text-gray-400 space-y-2">
+                    <li><a href="#" class="hover:underline">Kebijakan Pengembalian</a></li>
+                    <li><a href="#" class="hover:underline">Syarat & Ketentuan</a></li>
+                    <li><a href="#" class="hover:underline">Hubungi Kami</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center text-gray-500 text-sm">© 2026 Arimbi Queen</div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/6281234567890"
+        class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-2xl hover:bg-[#128C7E] transition-all hover:scale-110 active:scale-95 duration-300"
+        aria-label="Chat via WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+        });
+
+        // Mobile menu open/close
+        const btnMobile = document.getElementById('btn-mobile');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileClose = document.getElementById('mobileClose');
+        const mobileBackdrop = document.getElementById('mobileMenuBackdrop');
+
+        if (btnMobile && mobileMenu) {
+            btnMobile.addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+            });
+        }
+
+        const closeMobileMenu = () => {
+            mobileMenu.classList.add('hidden');
+        };
+
+        if (mobileClose) mobileClose.addEventListener('click', closeMobileMenu);
+        if (mobileBackdrop) mobileBackdrop.addEventListener('click', closeMobileMenu);
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Image Gallery Logic
+        const mainImage = document.getElementById('mainImage');
+        const thumbnails = document.querySelectorAll('.thumbnail-btn');
+
+        thumbnails.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const newImg = btn.getAttribute('data-img');
+                mainImage.style.opacity = '0';
+                setTimeout(() => {
+                    mainImage.src = newImg;
+                    mainImage.style.opacity = '1';
+                }, 150);
+                document.querySelector('.thumb-active').classList.remove('thumb-active');
+                btn.classList.add('thumb-active');
+            });
+        });
+
+        // Like button toggle (Shared with index.html logic)
+        document.addEventListener('click', (e) => {
+            const likeBtn = e.target.closest('.like-btn');
+            if (!likeBtn) return;
+            const icon = likeBtn.querySelector('i');
+            const span = likeBtn.querySelector('span');
+            let count = parseInt(span ? span.textContent : '0');
+
+            if (icon.classList.contains('fa-regular')) {
+                icon.classList.remove('fa-regular');
+                icon.classList.add('fa-solid');
+                icon.classList.add('text-red-500');
+                if (span) span.textContent = count + 1;
+            } else {
+                icon.classList.remove('fa-solid');
+                icon.classList.add('fa-regular');
+                icon.classList.remove('text-red-500');
+                if (span) span.textContent = count - 1;
+            }
+        });
+
+        // Size Guide Modal Logic
+        const modalSize = document.getElementById('sizeGuideModal');
+        const contentSize = document.getElementById('modalContent');
+        const showBtnSize = document.getElementById('showSizeGuide');
+        const closeBtnSize = document.getElementById('closeSizeGuide');
+        const backdropSize = document.getElementById('modalBackdrop');
+
+        const openModalSize = () => {
+            modalSize.classList.remove('hidden');
+            modalSize.classList.add('flex');
+            setTimeout(() => {
+                contentSize.classList.remove('scale-95', 'opacity-0');
+                contentSize.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        };
+
+        const closeModalSize = () => {
+            contentSize.classList.remove('scale-100', 'opacity-100');
+            contentSize.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modalSize.classList.add('hidden');
+                modalSize.classList.remove('flex');
+            }, 300);
+        };
+
+        if (showBtnSize) showBtnSize.addEventListener('click', openModalSize);
+        if (closeBtnSize) closeBtnSize.addEventListener('click', closeModalSize);
+        if (backdropSize) backdropSize.addEventListener('click', closeModalSize);
+    </script>
+</body>
+
+</html>
